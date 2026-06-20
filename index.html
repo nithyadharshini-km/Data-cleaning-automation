@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard</title>
+    <meta name="description" content="Website traffic sources and data analytics dashboard">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>DataFlow</h2>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li class="active"><a href="#">Dashboard</a></li>
+                    <li><a href="#">Traffic Sources</a></li>
+                    <li><a href="#">Campaigns</a></li>
+                    <li><a href="#">Audience</a></li>
+                    <li><a href="#">Settings</a></li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar"></div>
+                <div class="user-info">
+                    <p class="name">Admin User</p>
+                    <p class="role">Pro Plan</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1>Traffic Overview</h1>
+                    <p class="subtitle">Welcome back! Here's what's happening today.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary">Export Report</button>
+                    <button class="btn btn-primary">Refresh Data</button>
+                </div>
+            </header>
+
+            <!-- Metrics Cards -->
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-title">Total Visitors</span>
+                        <span class="trend positive">+12.5%</span>
+                    </div>
+                    <div class="metric-value">24,592</div>
+                    <div class="metric-chart-container">
+                        <canvas id="miniChart1"></canvas>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-title">Bounce Rate</span>
+                        <span class="trend negative">-2.1%</span>
+                    </div>
+                    <div class="metric-value">42.8%</div>
+                    <div class="metric-chart-container">
+                        <canvas id="miniChart2"></canvas>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-title">Avg. Session Duration</span>
+                        <span class="trend positive">+5.4%</span>
+                    </div>
+                    <div class="metric-value">3m 42s</div>
+                    <div class="metric-chart-container">
+                        <canvas id="miniChart3"></canvas>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-title">Active Now</span>
+                        <span class="pulse-indicator"></span>
+                    </div>
+                    <div class="metric-value highlight">1,204</div>
+                    <p class="metric-subtext">Users on site right now</p>
+                </div>
+            </section>
+
+            <!-- Main Charts Area -->
+            <section class="charts-grid">
+                <div class="chart-card main-chart">
+                    <div class="card-header">
+                        <h3>Traffic Sources</h3>
+                        <select class="date-select">
+                            <option>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card donut-chart">
+                    <div class="card-header">
+                        <h3>Device Breakdown</h3>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="deviceChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Table Area -->
+            <section class="data-table-section">
+                <div class="card-header">
+                    <h3>Top Referrals</h3>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Visitors</th>
+                                <th>Bounce Rate</th>
+                                <th>Conversion</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Rows populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
